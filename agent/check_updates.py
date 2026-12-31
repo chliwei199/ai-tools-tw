@@ -12,17 +12,27 @@ TOOLS_PATH = ROOT / "src" / "data" / "tools.json"
 SNAP_DIR = ROOT / "src" / "data" / "snapshots"
 REPORT_PATH = ROOT / "agent" / "last_report.md"
 
-HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; AIToolsMonitor/1.0)"}
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/131.0.0.0 Safari/537.36"
+    ),
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.9,zh-TW;q=0.8",
+}
 
 
-def fetch_clean_text(url: str) -> str:
+def fetch_clean_text(url: str) -> tuple[str | None, str]:
     resp = requests.get(url, headers=HEADERS, timeout=20)
+    if resp.status_code == 403:
+        return None, "blocked_403"
     resp.raise_for_status()
     soup = BeautifulSoup(resp.text, "html.parser")
     for tag in soup(["script", "style", "noscript", "svg"]):
         tag.decompose()
     text = " ".join(soup.get_text(separator=" ").split())
-    return text[:12000]
+    return text[:12000], "ok"
 
 
 def summarize_diff_with_llm(name: str, old_text: str, new_text: str) -> str:
@@ -56,6 +66,10 @@ def summarize_diff_with_llm(name: str, old_text: str, new_text: str) -> str:
 def check_link_status(url: str) -> str:
     try:
         r = requests.head(url, headers=HEADERS, allow_redirects=True, timeout=15)
+        if r.status_code in (403, 405):
+            r = requests.get(url, headers=HEADERS, allow_redirects=True, timeout=15, stream=True)
+        if r.status_code == 403:
+            return "疑似防爬蟲 (403)"
         if r.status_code >= 400:
             return f"異常 ({r.status_code})"
         return "OK"
@@ -77,10 +91,14 @@ def main():
         link_status = check_link_status(tool["affiliate_url"])
 
         try:
-            new_text = fetch_clean_text(tool["pricing_url"])
+            new_text, status = fetch_clean_text(tool["pricing_url"])
         except Exception as e:
-            report_lines.append(f"- **{tool['name']}**：抓取定價頁失敗 ({e})｜連結：{link_status}")
+            report_lines.append(f"- **{tool['name']}**：抓取失敗 ({e})｜連結：{link_status}")
             changed = True
+            continue
+
+        if status == "blocked_403" or new_text is None:
+            report_lines.append(f"- **{tool['name']}**：官網開啟防爬蟲 (403)，建議人工月檢｜連結：{link_status}")
             continue
 
         new_hash = hashlib.sha256(new_text.encode("utf-8")).hexdigest()
@@ -88,7 +106,7 @@ def main():
         text_file = SNAP_DIR / f"{tid}.txt"
 
         if hash_file.exists() and hash_file.read_text().strip() == new_hash:
-            if link_status != "OK":
+            if link_status not in ("OK", "疑似防爬蟲 (403)"):
                 report_lines.append(f"- **{tool['name']}**：定價頁無變動｜連結異常：{link_status}")
                 changed = True
             continue
