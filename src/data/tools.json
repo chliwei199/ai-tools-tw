@@ -1,0 +1,30 @@
+[
+  {
+    "id": "gamma",
+    "name": "Gamma",
+    "category": "簡報／效率",
+    "go_path": "/go/gamma",
+    "pricing_url": "https://gamma.app/pricing",
+    "affiliate_url": "https://gamma.app/",
+    "has_free_tier": true,
+    "starting_price_usd": 8,
+    "starting_price_twd_est": 260,
+    "zh_tw_rating": "優",
+    "last_verified_at": "2026-12-31",
+    "status": "active"
+  },
+  {
+    "id": "elevenlabs",
+    "name": "ElevenLabs",
+    "category": "短影音／配音",
+    "go_path": "/go/elevenlabs",
+    "pricing_url": "https://elevenlabs.io/pricing",
+    "affiliate_url": "https://elevenlabs.io/",
+    "has_free_tier": true,
+    "starting_price_usd": 5,
+    "starting_price_twd_est": 165,
+    "zh_tw_rating": "優",
+    "last_verified_at": "2026-12-31",
+    "status": "active"
+  }
+]

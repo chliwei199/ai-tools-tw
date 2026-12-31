@@ -1,16 +1,40 @@
 ---
+import tools from '../data/tools.json';
 ---
-
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>台灣小賣家 AI 工具實測箱</title>
+  </head>
+  <body style="font-family: system-ui, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 16px;">
+    <h1>台灣小賣家／一人品牌 AI 工具實測</h1>
+    <p>每週自動巡檢官方定價與免費額度。部分連結為推薦連結，你不會多付費。</p>
+    <table border="1" cellpadding="10" cellspacing="0" width="100%" style="border-collapse: collapse;">
+      <thead>
+        <tr>
+          <th>工具</th>
+          <th>分類</th>
+          <th>繁中表現</th>
+          <th>免費版</th>
+          <th>最低付費 (約 TWD)</th>
+          <th>最後查核</th>
+          <th>前往</th>
+        </tr>
+      </thead>
+      <tbody>
+        {tools.filter(t => t.status === 'active').map(t => (
+          <tr>
+            <td><strong>{t.name}</strong></td>
+            <td>{t.category}</td>
+            <td>{t.zh_tw_rating}</td>
+            <td>{t.has_free_tier ? '有' : '無'}</td>
+            <td>約 NT${t.starting_price_twd_est}/月</td>
+            <td>{t.last_verified_at}</td>
+            <td><a href={t.go_path} target="_blank" rel="sponsored noopener">查看官網</a></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </body>
 </html>
