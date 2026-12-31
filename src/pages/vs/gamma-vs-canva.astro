@@ -1,0 +1,254 @@
+---
+import tools from '../../data/tools.json';
+
+const gamma = tools.find((t) => t.id === 'gamma');
+const verified = gamma?.last_verified_at ?? '2026-12-31';
+const gammaTwd = gamma?.starting_price_twd_est ?? 260;
+const gammaUsd = gamma?.starting_price_usd ?? 8;
+---
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gamma vs Canva（2026 實測）：台灣小賣家做提案簡報該選哪一個？</title>
+    <meta
+      name="description"
+      content="幫台灣小賣家、行銷小編與自由工作者實測 Gamma 與 Canva：繁體中文排版、AI 生成速度、免費版限制與台幣月費完整比較。"
+    />
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --text: #0f172a;
+        --muted: #475569;
+        --border: #e2e8f0;
+        --primary: #2563eb;
+        --primary-hover: #1d4ed8;
+        --green-bg: #dcfce7;
+        --green-text: #166534;
+        --slate-bg: #f1f5f9;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.7;
+      }
+      .container {
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 24px 16px 64px;
+      }
+      .back {
+        display: inline-block;
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 14px;
+        margin-bottom: 16px;
+      }
+      .back:hover { color: var(--primary); }
+      article {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px 24px;
+      }
+      .badge {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--green-text);
+        background: var(--green-bg);
+        padding: 4px 10px;
+        border-radius: 999px;
+        margin-bottom: 12px;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: clamp(24px, 4vw, 32px);
+        line-height: 1.3;
+      }
+      h2 {
+        margin: 32px 0 12px;
+        font-size: 20px;
+      }
+      p { margin: 0 0 14px; color: #1e293b; }
+      .disclosure {
+        font-size: 13px;
+        color: var(--muted);
+        background: var(--slate-bg);
+        border-radius: 10px;
+        padding: 10px 14px;
+        margin: 16px 0 24px;
+      }
+      .verdict-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 14px;
+        margin: 16px 0 24px;
+      }
+      .verdict-card {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+        background: #f8fafc;
+      }
+      .verdict-card h3 {
+        margin: 0 0 6px;
+        font-size: 17px;
+      }
+      .table-wrap {
+        overflow-x: auto;
+        margin: 16px 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      th, td {
+        border: 1px solid var(--border);
+        padding: 10px 12px;
+        text-align: left;
+      }
+      th {
+        background: var(--slate-bg);
+        font-weight: 700;
+      }
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 24px 0 8px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        padding: 12px 18px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .btn-primary {
+        background: var(--primary);
+        color: #fff;
+      }
+      .btn-primary:hover { background: var(--primary-hover); }
+      .btn-secondary {
+        background: var(--slate-bg);
+        color: var(--text);
+      }
+      ul { padding-left: 20px; margin: 8px 0 16px; }
+      li { margin-bottom: 6px; }
+      footer {
+        margin-top: 28px;
+        text-align: center;
+        font-size: 13px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <a class="back" href="/">← 返回 AI 工具總覽</a>
+
+      <article>
+        <div class="badge">實測對決｜價格最後查核：{verified}</div>
+        <h1>Gamma vs Canva：台灣小賣家做提案簡報該選哪一個？</h1>
+        <p>
+          每次要幫客戶做提案、準備產品介紹或一頁式報價簡報，台灣小賣家最常卡在「<strong>要選 AI 一鍵生成的 Gamma，還是模板最多的 Canva？</strong>」這頁直接給你最白話的結論與費用對照。
+        </p>
+
+        <p class="disclosure">
+          透明揭露：下方部分連結為推薦連結，透過連結註冊不會增加你的費用，但我可能獲得平台分潤，用來維持本站每週的價格巡檢與實測。
+        </p>
+
+        <h2>一句話結論：你該選誰？</h2>
+        <div class="verdict-grid">
+          <div class="verdict-card">
+            <h3>選 Gamma，如果你追求「快」</h3>
+            <p>
+              丟入大綱或文字，1 分鐘內直接產出結構完整、手機也好看的簡報或網頁型提案，省下 80% 排版時間。
+            </p>
+          </div>
+          <div class="verdict-card">
+            <h3>選 Canva，如果你追求「視覺一致」</h3>
+            <p>
+              需要精準套用品牌色、字體、限動尺寸或印刷海報，Canva 的拖拉自由度與社群素材庫還是更強。
+            </p>
+          </div>
+        </div>
+
+        <h2>核心規格與台幣費用比較</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>比較項目</th>
+                <th>Gamma</th>
+                <th>Canva</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>AI 生成速度</strong></td>
+                <td>極快（輸入主題或文字即可生完整簡報）</td>
+                <td>中等（仍需花時間挑模板與手動微調）</td>
+              </tr>
+              <tr>
+                <td><strong>繁體中文支援</strong></td>
+                <td>優（內容生成與排版流暢）</td>
+                <td>優（中文字體與台灣素材豐富）</td>
+              </tr>
+              <tr>
+                <td><strong>免費版可用度</strong></td>
+                <td>有（提供免費試用點數，可先跑提案草稿）</td>
+                <td>有（基礎功能與免費模板多）</td>
+              </tr>
+              <tr>
+                <td><strong>入門付費（約 TWD）</strong></td>
+                <td>約 NT${gammaTwd}/月（US${gammaUsd} 起，依官方最新公告）</td>
+                <td>約 NT$330–400/月（依年繳/月繳方案而定）</td>
+              </tr>
+              <tr>
+                <td><strong>最大限制</strong></td>
+                <td>免費版有浮水印與匯出/點數限制，細部排版彈性低</td>
+                <td>從零生出一份邏輯完整的長簡報比較花時間</td>
+              </tr>
+              <tr>
+                <td><strong>最適合台灣場景</strong></td>
+                <td>顧問提案、B2B 合作簡報、課程講義草稿</td>
+                <td>IG/FB 貼文、電商商品圖、活動海報</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>最省錢的實戰組合用法</h2>
+        <ul>
+          <li><strong>步驟 1</strong>：先用 <strong>Gamma 免費版</strong>把大綱丟進去，快速生出架構與文案草稿（不用盯著空白投影片發呆）。</li>
+          <li><strong>步驟 2</strong>：如果是對外大客戶提案，再把文字與結構微調、換成你的品牌圖放到 <strong>Canva</strong> 收尾。</li>
+          <li><strong>小提醒</strong>：如果每週都要生多份提案、不想一直卡點數上限，才需要考慮升級付費版。</li>
+        </ul>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/go/gamma" target="_blank" rel="sponsored noopener noreferrer">
+            免費試用 Gamma →
+          </a>
+          <a class="btn btn-secondary" href="/">
+            看其他 7 款 AI 工具比較
+          </a>
+        </div>
+      </article>
+
+      <footer>
+        <p>價格以官網美金計價換算台幣估計，實際扣款依當日匯率與各平台最新公告為準。</p>
+      </footer>
+    </main>
+  </body>
+</html>
