@@ -1,6 +1,9 @@
 {
   "name": "ai-tools-tw",
   "compatibility_date": "2026-12-17",
+  "build": {
+    "command": "npm run build"
+  },
   "assets": {
     "directory": "./dist"
   }
